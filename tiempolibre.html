@@ -142,10 +142,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .progress-bar-bg{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
 .progress-bar-fill{height:100%;border-radius:3px;transition:width .2s}
 .progress-text{font-size:11px;color:var(--text3);white-space:nowrap}
-.card-actions{display:flex;gap:4px;position:absolute;top:6px;right:6px;opacity:0;transition:opacity .15s}
-.card:hover .card-actions{opacity:1}
-.card-act-btn{background:rgba(15,17,23,.85);border:none;border-radius:6px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:14px}
-.card-act-btn:hover{color:#fff}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.card-head .card-title{flex:1;min-width:0}
+.card-actions{display:flex;gap:4px;flex-shrink:0}
+.card-act-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);font-size:13px;transition:all .15s}
+.card-act-btn:hover{color:var(--text);border-color:var(--border2)}
+.card-act-btn.danger:hover{color:var(--c-danger);border-color:var(--c-danger)}
 .rating-badge{position:absolute;top:6px;left:6px;background:rgba(15,17,23,.85);border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;color:#fcd34d;display:flex;align-items:center;gap:2px}
 .step-row{display:flex;align-items:center;gap:4px}
 .step-btn{width:20px;height:20px;border-radius:5px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1}
@@ -782,13 +784,15 @@ function renderListTab(content, type){
     return `
     <div class="card">
       ${it.rating ? `<div class="rating-badge"><i class="ti ti-star" style="font-size:12px"></i>${it.rating}</div>` : ''}
-      <div class="card-actions">
-        <button class="card-act-btn" onclick="editTitulo('${type}','${it.id}')" aria-label="Editar"><i class="ti ti-edit"></i></button>
-        <button class="card-act-btn" onclick="deleteTitulo('${type}','${it.id}')" aria-label="Eliminar"><i class="ti ti-trash"></i></button>
-      </div>
       ${portada}
       <div class="card-body">
-        <div class="card-title">${esc(it.titulo)}</div>
+        <div class="card-head">
+          <div class="card-title">${esc(it.titulo)}</div>
+          <div class="card-actions">
+            <button class="card-act-btn" onclick="editTitulo('${type}','${it.id}')" aria-label="Editar" title="Editar"><i class="ti ti-edit"></i></button>
+            <button class="card-act-btn danger" onclick="deleteTitulo('${type}','${it.id}')" aria-label="Eliminar" title="Eliminar"><i class="ti ti-trash"></i></button>
+          </div>
+        </div>
         <div class="card-badges">
           <span class="card-status status-${est}">${estadoLabel(type, est)}</span>
           ${type==='anime' && it.temporada ? `<span class="card-status badge-temporada"><i class="ti ti-calendar-event" style="font-size:10px"></i> Temporada</span>` : ''}
